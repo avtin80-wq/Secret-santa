@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#092d2a">
+  <meta name="description" content="Тайный Санта — случайная жеребьёвка с секретными персональными ссылками. Без аккаунтов и регистрации.">
+  <title>Тайный Санта — волшебная жеребьёвка</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="snow-layer" aria-hidden="true"><span class="snowflake sf-0"></span><span class="snowflake sf-1"></span><span class="snowflake sf-2"></span><span class="snowflake sf-3"></span><span class="snowflake sf-4"></span><span class="snowflake sf-5"></span><span class="snowflake sf-6"></span><span class="snowflake sf-7"></span><span class="snowflake sf-8"></span><span class="snowflake sf-9"></span><span class="snowflake sf-10"></span><span class="snowflake sf-11"></span><span class="snowflake sf-12"></span><span class="snowflake sf-13"></span><span class="snowflake sf-14"></span><span class="snowflake sf-15"></span><span class="snowflake sf-16"></span><span class="snowflake sf-17"></span><span class="snowflake sf-18"></span></div>
+    <header class="topbar"><div class="container nav-inner"><a href="./" class="brand"><span class="brand-icon">❄</span><span>тайный <strong>санта</strong><span class="brand-dot">.</span></span></a><span class="nav-note">✦ Сезон добрых сюрпризов</span></div></header>
+
+    <main class="container" id="homeView">
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">✦ Время дарить чудеса</div>
+          <h1>Маленькая <em>тайна.</em><br>Большое <span>волшебство.</span></h1>
+          <p class="hero-description">Соберите друзей, устройте жеребьёвку и подарите друг другу немного новогодней магии. Кто кому дарит — останется секретом.</p>
+          <div class="hero-art">
+            <div class="illustration" aria-hidden="true"><div class="illustration-halo"></div><span class="floating-star star-one">✳</span><span class="floating-star star-two">✦</span><span class="floating-star star-three">✧</span><div class="gift gift-back"><span class="ribbon ribbon-vertical"></span><span class="ribbon ribbon-horizontal"></span><span class="gift-bow"></span></div><div class="gift gift-front"><span class="ribbon ribbon-vertical"></span><span class="ribbon ribbon-horizontal"></span><span class="gift-bow"></span></div><div class="gift gift-small"><span class="ribbon ribbon-vertical"></span><span class="ribbon ribbon-horizontal"></span><span class="gift-bow"></span></div><div class="gift-label"><span>🎁</span>Для кого-то особенного</div><div class="art-spark art-spark-left">✳</div><div class="art-spark art-spark-right">✧</div></div>
+          </div>
+          <div class="trust-line"><span class="trust-icon">♢</span><span>Никаких регистраций. Только сюрпризы.</span></div>
+        </div>
+        <div class="form-card">
+          <div class="form-topline"><span class="round-icon">🎁</span><span class="step-pill">Создать жеребьёвку</span></div>
+          <h2>Начнём праздник!</h2><p class="form-subtitle">Всего пара минут — и тайные пары готовы.</p>
+          <form id="drawForm" class="draw-form">
+            <label class="field"><span>Название вашего праздника</span><input id="title" maxlength="80" value="Наш Тайный Санта" placeholder="Например: Санта с друзьями"></label>
+            <label class="field"><span class="field-heading">Участники <span id="nameCount" class="count">0 / 60</span></span><textarea id="names" rows="5" required placeholder="Напишите имена через Enter:&#10;Аня&#10;Максим&#10;София&#10;Дима"></textarea></label>
+            <p class="hint">Каждое имя — с новой строки. Минимум 3 человека.</p>
+            <div class="two-fields">
+              <label class="field"><span>Бюджет <small>необязательно</small></span><div class="input-with-icon"><span class="field-icon">🎁</span><input id="budget" maxlength="60" placeholder="до 1000 ₽"></div></label>
+              <label class="field"><span>Дата обмена <small>необязательно</small></span><div class="input-with-icon"><span class="field-icon">▦</span><input id="date" type="date"></div></label>
+            </div>
+            <label class="field"><span>Пожелание участникам <small>необязательно</small></span><input id="note" maxlength="220" placeholder="Дарим подарки от души!"></label>
+            <div id="formError" class="error-box" role="alert" hidden></div>
+            <button id="drawButton" type="submit" class="primary-button" disabled>✳ Провести жеребьёвку</button>
+            <p class="form-note">♧ Каждый узнает только своего получателя</p>
+          </form>
+          <button id="resumeButton" class="resume-button" type="button" hidden>Открыть мою последнюю жеребьёвку</button>
+        </div>
+      </section>
+      <section class="how-section"><div class="section-heading"><span class="eyebrow light-eyebrow">Всё очень просто</span><h2>Как работает Тайный Санта?</h2></div>
+        <div class="steps-grid"><article class="step-card"><span class="step-icon rose">☃</span><h3>Соберите компанию</h3><p>Введите имена всех, кто хочет участвовать в обмене подарками.</p></article><article class="step-card"><span class="step-icon gold">✳</span><h3>Запустите жеребьёвку</h3><p>Каждый случайным образом получает человека, которому приготовит подарок.</p></article><article class="step-card"><span class="step-icon mint">♥</span><h3>Разошлите тайные ссылки</h3><p>Каждый открывает только свою ссылку. Все результаты работают независимо от организатора.</p></article></div>
+      </section>
+    </main>
+
+    <main class="container result-container" id="hostView" hidden>
+      <div class="result-kicker">✳ Жеребьёвка проведена!</div>
+      <h1 class="result-title">Волшебство <em>началось.</em></h1><p class="result-lead">Разошлите каждому участнику его персональное приглашение.</p>
+      <div class="result-card">
+        <div class="dashboard-head"><div><span class="card-eyebrow">Ваша праздничная компания</span><h2 id="hostTitle"></h2><div class="event-meta" id="hostMeta"></div></div><div class="success-seal">✓</div></div>
+        <div class="privacy-banner"><span class="privacy-icon">♧</span><p><strong>Имена получателей скрыты.</strong> Отправьте каждому человеку только его личную ссылку. Не пересылайте весь список участникам.</p></div>
+        <div class="participants-header"><h3>Личные приглашения</h3><button id="copyAll" class="subtle-button" type="button">▢ Скопировать все</button></div>
+        <ul class="participant-list" id="peopleList"></ul>
+        <div class="host-bottom"><div><span>✉</span><span>Ссылки содержат личный результат и работают без базы данных. Сохраните список до окончания праздника.</span></div><button id="downloadLinks" class="outlined-button" type="button">↓ Скачать список</button></div>
+      </div>
+      <p class="result-footnote">♧ Список организатора хранится только в этом браузере. При очистке данных он исчезнет — заранее скопируйте ссылки или скачайте файл.</p>
+      <button id="newDraw" class="back-link link-button" type="button">✳ Создать ещё одну жеребьёвку</button>
+      <div id="hostNotice" class="notice" role="status" aria-live="polite"></div>
+    </main>
+
+    <main class="container gift-page" id="giftView" hidden>
+      <div class="eyebrow gift-eyebrow">✦ Секретное приглашение</div>
+      <div class="gift-result-card">
+        <span class="corner-spark top-spark">✳</span><span class="corner-spark bottom-spark">✧</span>
+        <div id="giftContent">
+          <span class="gift-greeting" id="giftGiver"></span>
+          <h1 id="giftHeading">Для тебя есть <em>секрет!</em></h1>
+          <p class="gift-subtitle" id="giftSubtitle">Тебя выбрали для новогодней миссии. Готов узнать, кому ты даришь подарок?</p>
+          <div id="mysteryGift" class="mystery-gift"><div class="mystery-box">🎁</div><span>Один клик до волшебства</span></div>
+          <div id="recipientReveal" class="recipient-reveal" hidden><div class="recipient-icon">♥</div><div class="recipient-label">Ты даришь подарок</div><div class="recipient-name" id="recipientName"></div><div class="recipient-stars">✦ ✳ ✦</div></div>
+          <button id="revealButton" type="button" class="primary-button reveal-button">✳ Узнать, кому я дарю</button>
+          <div id="giftDetails" class="gift-details" hidden></div>
+        </div>
+        <div id="giftError" class="error-box" role="alert" hidden></div>
+      </div>
+      <p class="secret-message">♧ Эта ссылка только для тебя. Храни секрет до обмена подарками!</p>
+    </main>
+
+    <footer class="site-footer"><span>✳ Тайный Санта</span><span>Сделано с теплом и праздничным настроением</span></footer>
+  </div>
+</body>
+</html>
+
